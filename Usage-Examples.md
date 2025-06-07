@@ -8,7 +8,7 @@
 // nuxt.config.ts
 featureFlags: {
   environment: process.env.FEATURE_ENV || 'development',
-  environments: {
+  flagSets: {
     development: ['newSidebar'],
     production: []
   }
@@ -42,7 +42,7 @@ export default defineEventHandler((event) => {
 
 ```ts
 // nuxt.config.ts
-environments: {
+flagSets: {
   production: [
     {
       name: 'promoBanner',
@@ -69,7 +69,7 @@ const { isEnabled } = useFeatureFlag()
 
 ```ts
 // nuxt.config.ts
-environments: {
+flagSets: {
   production: [
     {
       name: 'landingPageTest',
