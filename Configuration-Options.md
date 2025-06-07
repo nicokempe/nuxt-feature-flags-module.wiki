@@ -9,7 +9,7 @@ export default defineNuxtConfig({
   modules: ['nuxt-feature-flags-module'],
   featureFlags: {
     environment: 'development',
-    environments: {
+    flagSets: {
       development: ['featureA'],
       production: []
     },
@@ -31,13 +31,13 @@ The name of the current environment, used to determine which feature flags are a
   environment: process.env.FEATURE_ENV || 'development'
   ```
 
-### `environments: Record<string, FeatureFlagInput[]>`
+### `flagSets: Record<string, FeatureFlagInput[]>`
 
 Defines which flags are enabled for each environment.
 Each flag can be either a **simple string** or a **full object** with advanced options.
 
 ```ts
-environments: {
+flagSets: {
   development: [
     'featureA',
     {
