@@ -21,7 +21,7 @@ export default defineNuxtConfig({
   modules: ['nuxt-feature-flags-module'],
   featureFlags: {
     environment: process.env.FEATURE_ENV || 'development',
-    environments: {
+    flagSets: {
       development: ['newDashboard', 'betaSettings'],
       staging: ['newDashboard'],
       production: []
@@ -35,14 +35,14 @@ export default defineNuxtConfig({
 ### Basic
 
 * `environment`: The current environment (string).
-* `environments`: Map of environment → feature flags.
+* `flagSets`: Map of environment → feature flags.
 
 ### Advanced (Optional)
 
 ```ts
 featureFlags: {
   environment: 'production',
-  environments: { ... },
+  flagSets: { ... },
   validation: {
     mode: 'warn', // 'disabled' | 'warn' | 'error'
     includeGlobs: ['**/*.vue', '**/*.ts'],
@@ -101,7 +101,7 @@ You can define `variants` for a feature:
 
 ```ts
 featureFlags: {
-  environments: {
+  flagSets: {
     development: [
       {
         name: 'uiExperiment',
